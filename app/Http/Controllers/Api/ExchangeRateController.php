@@ -29,7 +29,7 @@ class ExchangeRateController extends Controller
 
     public function current(): JsonResponse
     {
-        $rate = ExchangeRate::orderBy('date', 'desc')->first();
+        $rate = ExchangeRate::where('date', '<=', now()->toDateString())->orderBy('date', 'desc')->first();
 
         if (!$rate) {
             return response()->json(['message' => 'No hay tasa de cambio registrada.'], 404);
@@ -46,7 +46,10 @@ class ExchangeRateController extends Controller
             return response()->json(['message' => 'No se pudo obtener la tasa del BCV.'], 502);
         }
 
-        $rate = ExchangeRate::orderBy('date', 'desc')->first();
+        // Devolver la tasa de hoy (la que el scraper acaba de crear/actualizar)
+        $rate = ExchangeRate::where('date', '<=', now()->toDateString())
+            ->orderBy('date', 'desc')
+            ->first();
 
         return response()->json($rate);
     }

@@ -14,7 +14,7 @@ class StoreExchangeRateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'date'          => ['required', 'date', 'unique:exchange_rates,date'],
+            'date'          => ['required', 'date', 'before_or_equal:today', 'unique:exchange_rates,date'],
             'rate_bcv'      => ['required', 'numeric', 'min:0.000001'],
             'rate_parallel' => ['nullable', 'numeric', 'min:0.000001'],
         ];
